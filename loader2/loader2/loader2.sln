@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "loader2", "loader2.csproj", "{948793C4-6B85-FC41-62E9-CBAA3C3DA38E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{948793C4-6B85-FC41-62E9-CBAA3C3DA38E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{948793C4-6B85-FC41-62E9-CBAA3C3DA38E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{948793C4-6B85-FC41-62E9-CBAA3C3DA38E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{948793C4-6B85-FC41-62E9-CBAA3C3DA38E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2A845AD4-F410-4C10-9144-260F0E38B342}
+	EndGlobalSection
+EndGlobal

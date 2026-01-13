@@ -1,0 +1,81 @@
+﻿<Window x:Class="loader2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:loader2"
+        mc:Ignorable="d"
+        Title="EBSpoofer" Height="600" Width="900"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Window.Resources>
+        <!-- Storyboard для перехода к спуфферу -->
+        <Storyboard x:Key="FadeToSpoofer">
+            <DoubleAnimation Storyboard.TargetName="AuthScreen" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.5"/>
+            <DoubleAnimation Storyboard.TargetName="SpooferScreen" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.5"/>
+            <DoubleAnimation Storyboard.TargetName="AuthScreen" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="-900" Duration="0:0:0.5"/>
+            <DoubleAnimation Storyboard.TargetName="SpooferScreen" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="0" Duration="0:0:0.5"/>
+        </Storyboard>
+        <!-- Обратный -->
+        <Storyboard x:Key="FadeToAuth">
+            <DoubleAnimation Storyboard.TargetName="SpooferScreen" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.5"/>
+            <DoubleAnimation Storyboard.TargetName="AuthScreen" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.5"/>
+            <DoubleAnimation Storyboard.TargetName="SpooferScreen" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="900" Duration="0:0:0.5"/>
+            <DoubleAnimation Storyboard.TargetName="AuthScreen" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="0" Duration="0:0:0.5"/>
+        </Storyboard>
+        <!-- Загрузка -->
+        <Storyboard x:Key="LoadingAnimation">
+            <DoubleAnimation Storyboard.TargetName="LoadingScreen" Storyboard.TargetProperty="Opacity" From="1" To="0" Duration="0:0:3"/>
+            <DoubleAnimation Storyboard.TargetName="LoadingProgress" Storyboard.TargetProperty="Value" From="0" To="100" Duration="0:0:3"/>
+        </Storyboard>
+
+    </Window.Resources>
+    <Border CornerRadius="10" Background="{StaticResource BackgroundGradient}">
+        <!-- Основной контейнер -->
+        <Grid>
+            <!-- Canvas для частиц -->
+            <Canvas x:Name="ParticleCanvas" Background="Transparent" Opacity="0.5"/>
+
+            <!-- Экран загрузки -->
+            <Grid x:Name="LoadingScreen" Background="{StaticResource BackgroundGradient}">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="EBSpoofer" Style="{StaticResource GrayTextStyle}" FontSize="36" HorizontalAlignment="Center" FontFamily="Arial Black"/>
+                    <ProgressBar x:Name="LoadingProgress" Width="300" Height="10" Value="0" Style="{StaticResource GrayProgressBarStyle}" Margin="0,20"/>
+                </StackPanel>
+            </Grid>
+            <!-- Экран авторизации -->
+            <Grid x:Name="AuthScreen" Background="Transparent" Opacity="0">
+                <Grid.RenderTransform>
+                    <TranslateTransform X="0"/>
+                </Grid.RenderTransform>
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="400">
+                    <TextBlock Text="ENTER ACTIVATION KEY" Style="{StaticResource GrayTextStyle}" FontSize="20" HorizontalAlignment="Center" Margin="0,0,0,30" FontFamily="Arial Black"/>
+                    <TextBox x:Name="KeyTextBox" Style="{StaticResource GrayTextBoxStyle}" Width="350" Margin="0,0,0,20" TextAlignment="Center"/>
+                    <Button x:Name="ActivateButton" Content="ACTIVATE" Style="{StaticResource GrayButtonStyle}" Width="150" Height="40" Click="ActivateButton_Click"/>
+                    <TextBlock x:Name="ErrorText" Style="{StaticResource GrayTextStyle}" Foreground="{StaticResource DarkGray}" HorizontalAlignment="Center" Margin="0,20,0,0" Visibility="Collapsed"/>
+                </StackPanel>
+                <!-- Кнопка закрытия -->
+                <Button Content="X" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10" Style="{StaticResource GrayButtonStyle}" Width="30" Height="30" Click="CloseButton_Click"/>
+            </Grid>
+            <!-- Экран спуффера -->
+            <Grid x:Name="SpooferScreen" Background="Transparent" Opacity="0">
+                <Grid.RenderTransform>
+                    <TranslateTransform X="900"/>
+                </Grid.RenderTransform>
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="600">
+                    <TextBlock Text="EBSpoofer" Style="{StaticResource GrayTextStyle}" FontSize="28" HorizontalAlignment="Center" Margin="0,0,0,20" FontFamily="Arial Black"/>
+                    <TextBlock x:Name="StatusText" Style="{StaticResource GrayTextStyle}" FontSize="16" HorizontalAlignment="Center" Margin="0,0,0,20" Visibility="Collapsed"/>
+                    <ProgressBar x:Name="SpoofProgress" Style="{StaticResource GrayProgressBarStyle}" Width="500" Margin="0,0,0,30" Visibility="Collapsed"/>
+                    <UniformGrid Rows="2" Columns="2" Width="500">
+                        <Button x:Name="SpoofDisk" Content="SPOOF DISK" Style="{StaticResource GrayButtonStyle}" Width="200" Height="50" Margin="10" Click="SpoofDisk_Click"/>
+                        <Button x:Name="SpoofMotherboard" Content="SPOOF MOTHERBOARD" Style="{StaticResource GrayButtonStyle}" Width="200" Height="50" Margin="10" Click="SpoofMotherboard_Click"/>
+                        <Button x:Name="SpoofMacIp" Content="SPOOF MAC &amp; IP" Style="{StaticResource GrayButtonStyle}" Width="200" Height="50" Margin="10" Click="SpoofMacIp_Click"/>
+                        <Button x:Name="CheckSerials" Content="CHECK SERIALS" Style="{StaticResource GrayButtonStyle}" Width="200" Height="50" Margin="10" Click="CheckSerials_Click"/>
+                    </UniformGrid>
+                </StackPanel>
+                <!-- Кнопка закрытия -->
+                <Button Content="X" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10" Style="{StaticResource GrayButtonStyle}" Width="30" Height="30" Click="CloseButton_Click"/>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
